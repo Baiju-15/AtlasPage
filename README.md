@@ -1,6 +1,19 @@
-# AtlasPage
+# AtlasPage 2.0
 
-Turn a short request into an illustrated study page with a navy serif title, ink annotations, a central engraving and a one-sentence takeaway. The default output is one flat portrait image in English.
+Create a flat illustrated textbook page from a short command. AtlasPage keeps the navy serif typography, ink annotations and fine engraving style while selecting a composition for the lesson. English portrait PNG is the default.
+
+## How the layout changes
+
+| Command | Composition |
+| --- | --- |
+| AP Democracy | Definition inset beside a floating engraving, then features and types |
+| AP Panchayati Raj | Stepped title, levels of government and a panoramic village scene |
+| AP Westminster vs Presidential | Parallel explanations, comparison table and paired views |
+| AP Gravity \| no dropcap | Causal diagram with ordinary opening text |
+| AP Gravity \| layout only | Preview the composition in words |
+| AP Federalism \| layout=conceptual | Request a concept page explicitly |
+
+The 12 layout choices are conceptual, institutional, comparative, historical, mechanism, anatomical, clinical, chronological, classification, numerical, bilingual and revision. Use the images below for colour, type and illustration technique. The arrangement can change with each lesson.
 
 ## Start with one command
 
@@ -37,7 +50,7 @@ Use a specific topic or attach the passage. Say which points must remain verbati
 
 ## Adaptive drop caps
 
-AtlasPage now selects the initial of the opening paragraph for each new topic. The full-page examples above show the original design. The opening letter can now vary while the remaining layout stays consistent.
+AtlasPage now selects the initial of the opening paragraph for each new topic. The full-page examples above show the original design. Changing only the initial preserves the chosen layout.
 
 ![Classic, ornate and boxed initials in reading order](assets/drop-caps.png)
 
@@ -56,7 +69,7 @@ Automatic selection considers the subject, letter width, column density and visi
 
 ## Check the result
 
-Run the Grade 6 command above. Look for a handwritten question, one correctly formed opening word in the selected style, three distinct cues, a wide illustration with correctly directed arrows, two lower columns and a short answer in the summary. Check that no civics labels or buildings remain. Review spelling, numerical values and source accuracy before distributing any page. The pictures are AI-generated teaching illustrations. Rendering varies by model. The Water Cycle example was generated in ChatGPT. Gemini and Claude have not been independently tested.
+Try the three civics commands above with `| layout only` first. Look for three distinct compositions. Remove the modifier to render each page. Check that printed text stays serif throughout, handwritten notes point to relevant details and the opening word reads correctly. Verify labels, spelling and factual claims before distribution. The Water Cycle image is an earlier ChatGPT illustration. Results vary by renderer.
 
 ## Package contents
 
