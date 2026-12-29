@@ -1,6 +1,19 @@
-# AtlasPage 2.0
+# AtlasPage 2.1
 
 Create a flat illustrated textbook page from a short command. AtlasPage keeps the navy serif typography, ink annotations and fine engraving style while selecting a composition for the lesson. English portrait PNG is the default.
+
+## Consistent typography
+
+For exact English typesetting, use the extracted skill folder. The agent writes a positioned JSON lesson following [the block guide](SKILL.md#using-the-bundled-renderer) and supplies local artwork. Use trusted input only. Install Python 3 and ReportLab. PNG export additionally requires Poppler with pdftoppm on PATH.
+
+```sh
+python -m pip install reportlab
+python scripts/render.py lesson.json page.pdf --png
+```
+
+Omit --png for a PDF alone. The renderer embeds Liberation Serif for print and Caveat for handwritten notes. Their SIL Open Font Licences are in [LICENSE.txt](assets/fonts/LICENSE.txt) and [OFL.txt](assets/fonts/OFL.txt). The renderer checks block bounds, text fit, text collisions and basic glyph coverage. Inspect art placement and final line breaks manually. Use a shaping-capable renderer for Hindi or other unsupported scripts.
+
+For Gemini or another image-only chat, replace the old portable instructions with the new text. Image generation approximates fonts. Uploading the instructions alone cannot run the Python renderer.
 
 ## How the layout changes
 
@@ -31,7 +44,7 @@ AP Water cycle | grade 6
 
 **ChatGPT, Gemini, Claude and other chat tools** — Start a chat with [AtlasPage.txt](portable/AtlasPage.txt) and [federalism.png](assets/federalism.png). Attach both, or paste the instructions and add the image. Then send an AP command. In a new chat, provide the instructions again unless your environment retains them. AP is a conversational shortcut. It works once the instructions are in context.
 
-**Text-only agents** — Add `prompt only` and send the returned prompt and reference to an image generator. Image, file, and PDF support vary by agent. No API keys or dependencies are included.
+**Text-only agents** — Add `prompt only` and send the returned prompt and reference to an image generator. Image, file, and PDF support vary by agent. No API keys are needed.
 
 ## Commands
 
@@ -76,5 +89,5 @@ Try the three civics commands above with `| layout only` first. Look for three d
 - [SKILL.md](SKILL.md) contains the lesson workflow, dimensions, typography, colours, output rules and checks.
 - [agents/openai.yaml](agents/openai.yaml) and [assets/icon.svg](assets/icon.svg) provide optional interface metadata.
 - The reference, portable instructions and worked example are linked above.
-- [atlaspage-skill.zip](atlaspage-skill.zip) contains only the five files needed for skill import.
+- [atlaspage-skill.zip](atlaspage-skill.zip) contains only the instructions, metadata, reference assets, renderer, fonts and licences.
 - [SHA256SUMS](SHA256SUMS) covers the files in this directory except the checksum list itself. Run `sha256sum -c SHA256SUMS` from this directory to verify them.

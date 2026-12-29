@@ -1,6 +1,6 @@
 interface:
   display_name: AtlasPage
-  short_description: Create illustrated textbook pages in the Federalism style
+  short_description: Create adaptive textbook pages with consistent typography
   default_prompt: Use $atlaspage to create a one-page visual lesson on the water cycle.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg

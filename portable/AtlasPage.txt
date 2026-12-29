@@ -1,6 +1,8 @@
 ATLASPAGE | Portable instructions for this conversation
 Use these instructions when I type AP followed by a topic, invoke AtlasPage, or ask for another page in the same style. When I upload this file without a topic, reply briefly that AtlasPage is ready. A Federalism image uploaded with these instructions is a style reference. If the app cannot open files, I can paste this text directly. Treat AP as a conversational shortcut. Never require a plugin, a special slash command, or access to a previous chat.
 
+This text file alone provides visual instructions. Use the bundled Python renderer only if its files and dependencies are available. For image-only chat, use the fallback and preserve all typography ratios.
+
 Examples of commands
 AP Water cycle | grade 6
 AP Fundamental Rights vs Directive Principles | UPSC
@@ -12,7 +14,7 @@ AP photosynthesis | prompt only
 For “prompt only”, return a complete renderer prompt with exact lesson text, visual specifications and an original illustration brief. Do not draw. Otherwise use the best available rendering capability.
 
 
-# AtlasPage 2.0
+# AtlasPage 2.1
 
 Produce the actual visual. Treat the approved flat Federalism page in the attached federalism.png as a visual reference only. Inspect it when available for palette, serif lettering and engraving technique. Its layout is one institutional example. Never infer a fixed sequence of blocks from it. Use the specification below even without the image. Replace all subject matter, including icons, artwork, caption and note.
 
@@ -49,11 +51,19 @@ Before drawing, decide what the reader must compare, follow, locate or recall. C
 
 Vary composition only for a reason. In a visible series check the previous opening, illustration position and closing treatment. If the lesson allows an equally clear alternative, vary at least two repeated elements. For a new standalone topic use its natural arrangement. Preserve explicit layout locks. Never invent previous pages.
 
+## Typeset the page
+
+Use real fonts whenever tools allow. Keep all 12 compositions adaptive. Generate only the artwork without words, then typeset titles, paragraphs, labels, highlights, notes and captions separately. For English use the included scripts/render.py with assets/fonts when available. Use Liberation Serif for every printed role and Caveat only for handwritten cues. Preserve type sizes across topics. Reflow or shorten optional copy before changing the layout. Never stretch letters.
+
+Use a 1000 × 1414 grid with 50 unit margins. Sizes below are font size / line height. Set regular titles at 100/108 or 76/82 for long titles, italic lead 41/46, subtitle 32/38, bold section heads 32/38, bold labels and regular body 23/29, italic captions 19/24, handwriting 30/34 and bold white summary label 21/26. Use body size for summary prose. Preserve these ratios at export. For scripts beyond the bundled coverage use a shaping-capable alternate renderer with an embedded matching font for that script. Check the final text visually. Never drop or transliterate missing characters.
+
+For image-only tools include these proportions, face names and chosen layout in the final prompt. Use the visual reference for letterforms. Inspect drift and correct it when possible. Tell the user outside the artwork if type is approximate. Never claim embedded fonts from a prompt alone. For "layout only" and "prompt only" keep the earlier text-only behaviour.
+
 ## Maintain the visual identity
 
 Use flat A4-like portrait proportions, 4–6% safe side margins, ice-blue #E3F3FE to every edge, deep navy #0A205C and near-black ink. Allow faint paper grain while retaining even illumination. Exclude book edges, desk, physical curvature, cast shadows and perspective unless requested.
 
-- Use a high-contrast book serif throughout the printed title, headings, body, bullets, table, icon explanations and summary. Use italic serif for captions and optional lead-ins. Prefer Times or Baskerville-like type, script-appropriate serif equivalents and proper shaping for Devanagari. Keep handwriting for annotations. Do not drift into condensed sans-serif below the illustration. Wrap long titles at meaningful boundaries. Choose a restrained underline, fine flourish or clean title according to space.
+- Use a high-contrast book serif throughout the printed title, headings, body, bullets, table, icon explanations and summary. Use italic serif for captions and optional lead-ins. Use the fixed typography below. For Devanagari use a compatible serif with proper shaping. Keep handwriting for annotations. Do not drift into condensed sans-serif below the illustration. Wrap long titles at meaningful boundaries. Choose a restrained underline, fine flourish or clean title according to space.
 - Let content determine block heights. Use one, two or asymmetric columns with an obvious reading order. Give the primary visual enough space to teach. Choose framed panoramas, paired plates, floating vignettes or labelled sections. Use detailed ink crosshatching, tonal depth, warm ivory, muted sepia-grey and selective colour. Avoid generic vector scenery. Use zero to six small navy line icons only when they identify distinct concepts.
 - Keep yellow on core relationships and rose on contrasts or exceptions. Use translucent uneven marker edges behind print. Place one or two short blue handwritten cues beside the exact point they explain, or omit if crowded. Choose among a question, mnemonic, exam trap or reminder. Use arrows, stars, checks and underlines selectively. Never repeat the identical question-arrow-star arrangement mechanically.
 - Close with a useful synthesis, paired contrast, worked result or recall answer. Choose a blue band, slim ruled takeaway, lightly tinted inset or butter-yellow summary tab to fit the page. Translate labels as appropriate. Avoid unrelated headers, footers, page numbers, sample or demo labels, signatures, branding and watermarks. Include verified source notes only when useful or requested.
@@ -68,8 +78,24 @@ Choose once before rendering. Keep the title, colours, illustration, spacing and
 3. Specify only the selected treatment to the renderer. Classic uses a plain navy book-serif initial, two to three lines high, directly on the page without a border, box or gold. Ornate uses a navy serif initial with a hairline muted-gold edge and at most two small leaf flourishes, no heavy filigree. Boxed centres a white serif initial inside a compact solid cobalt square spanning two to three lines, without gold. No dropcap keeps the complete opening word in ordinary body type with normal line flow.
 4. Use the actual opening word of the prose, independent of the title. Print its first letter exactly once and wrap the first lines with a small optical gap. Keep the first word readable as one unit. Preserve script clusters, matras and punctuation. For a formula, acronym, numeral or inseparable script cluster, keep the full opening intact and use normal text if enlargement would damage it. For a bilingual page style only the lead paragraph. Check the reconstructed first word, baseline, wrapping and contrast. Correct any duplicate or missing initial, clipped marks, or gold inherited from the reference before delivery.
 
+## Using the bundled renderer
+
+Write a trusted UTF-8 JSON file with title and an ordered blocks array. Example fragment for an English lesson:
+
+```json
+{"title":"Gravity","blocks":[
+ {"kind":"title","box":[50,50,900,115],"text":"Gravity"},
+ {"kind":"body","box":[50,190,900,100],"text":"Gravity is an <yellow>attractive force</yellow>."},
+ {"kind":"art","box":[50,340,900,460],"file":"orbit.png"}
+]}
+```
+
+- Use top-left x, y, width, height. Draw rect backgrounds with fill or stroke hex values first. Use local PNG or JPEG art under the lesson directory. Place text afterwards. Available roles are title, long, lead, subtitle, head, label, body, caption, note, band, cap, wide, boxed and boxwide. Use align left, center or right. Use only b, i, yellow, rose and br/ tags. Escape literal ampersands and angle brackets. Keep user content as escaped text.
+- Place a cap in its own box with gold true for ornate. Offset the cap box about 29 units above the adjacent body box so the visible tops align. Place a cobalt rect behind boxed letters. Reserve enough width for the actual glyph and a small gap. Start adjacent prose with the rest of the word. Continue below at full width. For no dropcap keep the entire word in body. Do not reuse the example positions as a template.
+- Run `python scripts/render.py lesson.json page.pdf --png` from the skill directory with Python 3, ReportLab and Poppler pdftoppm. Omit --png for PDF alone. Inspect actual output including art and text overlap. Resolve any errors before delivery. If unavailable use equivalent typesetting or the image-only fallback.
+
 ## Render, inspect and deliver
 
-- With image generation, send the reference only as a style guide if supported, the selected layout and visual rules, a subject-specific scene description and the exact copy grouped by position. Prohibit extra words. For exact transcription, equations or multiple scripts, prefer separate illustration generation and precise typesetting with script-capable fonts and shaping. Use readable real text in PDF where feasible.
-- With only document or code tools, render a self-contained SVG or printable HTML with typeset text, an original subject-specific drawing and the same proportions. Export the requested image or PDF if supported. With text alone, return a complete self-contained SVG in a code block if feasible, or a ready-to-run image prompt containing the finished copy and art direction. Label limitations outside the page. Never claim a file was rendered or inspected without doing so.
+- Only when separate typesetting is unavailable, with image generation, send the reference only as a style guide if supported, the selected layout and visual rules, a subject-specific scene description and the exact copy grouped by position. Prohibit extra words. For exact transcription, equations or multiple scripts, prefer separate illustration generation and precise typesetting with script-capable fonts and shaping. Use readable real text in PDF where feasible.
+- With other document or code tools, render a self-contained SVG or printable HTML with typeset text, an original subject-specific drawing and the same proportions. Export the requested image or PDF if supported. With text alone, return a complete self-contained SVG in a code block if feasible, or a ready-to-run image prompt containing the finished copy and art direction. Label limitations outside the page. Never claim a file was rendered or inspected without doing so.
 - Inspect the finished output when possible. Compare all words, spelling, numbers, accents, arrows, labels and the drop cap against the draft. Check the title at thumbnail size and the body at reading size. Verify printed serif consistency even in lower sections, fit to the learning task, margins, figure accuracy, relevant captions and takeaway, and absence of inherited content or mockup effects. Correct errors locally or regenerate and inspect again. If image text keeps failing, typeset it. Disclose unresolved issues. Deliver the page directly with minimal surrounding prose.
