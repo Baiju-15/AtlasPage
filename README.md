@@ -35,14 +35,33 @@ AP Water cycle | grade 6
 
 Use a specific topic or attach the passage. Say which points must remain verbatim. If a sequence is missing or an abbreviation has several plausible meanings, expect one clarification.
 
+## Adaptive drop caps
+
+AtlasPage now selects the initial of the opening paragraph for each new topic. The full-page examples above show the original design. The opening letter can now vary while the remaining layout stays consistent.
+
+![Classic, ornate and boxed initials in reading order](assets/drop-caps.png)
+
+| Command | Opening treatment |
+| --- | --- |
+| AP Water cycle | Plain navy serif by default |
+| AP Federalism | White letter on a cobalt square by default |
+| AP Mughal Empire | Fine gold edging for an uncrowded history opener |
+| AP Democracy \| classic | Force a plain initial |
+| AP Geography \| ornate | Request restrained gold details |
+| AP Water cycle \| boxed | Request white on cobalt |
+| AP Federalism \| no dropcap | Keep ordinary paragraph text |
+| AP same \| auto | Return to automatic selection |
+
+Automatic selection considers the subject, letter width, column density and visible page history. In a chat tool, attach the comparison image alongside the Federalism reference when possible. A single lesson uses one opening style.
+
 ## Check the result
 
-Run the Grade 6 command above. Look for a handwritten question, a single ornamental initial, three distinct cues, a wide illustration with correctly directed arrows, two lower columns and a short answer in the summary. Check that no civics labels or buildings remain. Review spelling, numerical values and source accuracy before distributing any page. The pictures are AI-generated teaching illustrations. Rendering varies by model. The Water Cycle example was generated in ChatGPT. Gemini and Claude have not been independently tested.
+Run the Grade 6 command above. Look for a handwritten question, one correctly formed opening word in the selected style, three distinct cues, a wide illustration with correctly directed arrows, two lower columns and a short answer in the summary. Check that no civics labels or buildings remain. Review spelling, numerical values and source accuracy before distributing any page. The pictures are AI-generated teaching illustrations. Rendering varies by model. The Water Cycle example was generated in ChatGPT. Gemini and Claude have not been independently tested.
 
 ## Package contents
 
 - [SKILL.md](SKILL.md) contains the lesson workflow, dimensions, typography, colours, output rules and checks.
 - [agents/openai.yaml](agents/openai.yaml) and [assets/icon.svg](assets/icon.svg) provide optional interface metadata.
 - The reference, portable instructions and worked example are linked above.
-- [atlaspage-skill.zip](atlaspage-skill.zip) contains only the four files needed for skill import.
+- [atlaspage-skill.zip](atlaspage-skill.zip) contains only the five files needed for skill import.
 - [SHA256SUMS](SHA256SUMS) covers the files in this directory except the checksum list itself. Run `sha256sum -c SHA256SUMS` from this directory to verify them.
