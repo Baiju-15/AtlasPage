@@ -1,0 +1,13 @@
+interface:
+  display_name: AtlasPage
+  short_description: Create illustrated textbook pages in the Federalism style
+  default_prompt: Use $atlaspage to create a one-page visual lesson on the water cycle.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
