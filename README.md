@@ -1,8 +1,15 @@
-# AtlasPage 2.1
+# AtlasPage 3.0
 
-Create a flat illustrated textbook page from a short command. AtlasPage keeps the navy serif typography, ink annotations and fine engraving style while selecting a composition for the lesson. English portrait PNG is the default.
+Use one original annotated textbook page as the visual reference for each lesson. The default is a flat portrait image with straight edges. For the three original topics, a plain command requests restoration. New subjects inherit the closest design with fresh copy and artwork.
 
-## Consistent typography
+| [Democracy](assets/originals/democracy.webp) | [Panchayati Raj](assets/originals/panchayati-raj.webp) | [Westminster vs Presidential](assets/originals/westminster.webp) |
+| --- | --- | --- |
+| ![Concept](assets/originals/democracy.webp) | ![Institution](assets/originals/panchayati-raj.webp) | ![Comparison](assets/originals/westminster.webp) |
+| Definition and floating engraving | Framed panorama | Parallel explanations and matrix |
+
+## Optional precision mode
+
+Use `AP Democracy | precision` for font-based typesetting. The output can differ visually from the original. A PDF request alone preserves the visual default.
 
 For exact English typesetting, use the extracted skill folder. The agent writes a positioned JSON lesson following [the block guide](SKILL.md#using-the-bundled-renderer) and supplies local artwork. Use trusted input only. Install Python 3 and ReportLab. PNG export additionally requires Poppler with pdftoppm on PATH.
 
@@ -26,7 +33,7 @@ For Gemini or another image-only chat, replace the old portable instructions wit
 | AP Gravity \| layout only | Preview the composition in words |
 | AP Federalism \| layout=conceptual | Request a concept page explicitly |
 
-The 12 layout choices are conceptual, institutional, comparative, historical, mechanism, anatomical, clinical, chronological, classification, numerical, bilingual and revision. Use the images below for colour, type and illustration technique. The arrangement can change with each lesson.
+The 12 layout choices are conceptual, institutional, comparative, historical, mechanism, anatomical, clinical, chronological, classification, numerical, bilingual and revision. Use the three originals above for visual direction. The arrangement can change with each lesson.
 
 ## Start with one command
 
@@ -34,7 +41,7 @@ The 12 layout choices are conceptual, institutional, comparative, historical, me
 AP Water cycle | grade 6
 ```
 
-| Federalism · style reference | Water Cycle · Grade 6 result |
+| Earlier Federalism example | Water Cycle · Grade 6 result |
 | --- | --- |
 | ![Federalism and the division of powers](assets/federalism.png) | ![Water cycle with labelled arrows](examples/water-cycle.png) |
 
@@ -42,7 +49,7 @@ AP Water cycle | grade 6
 
 **Skill-capable agents** — Use the included `atlaspage-skill.zip` if your agent accepts a zipped skill folder. Otherwise extract its single `atlaspage/` folder into the agent's skill location. Keep `SKILL.md`, `assets/` and `agents/` together. In an agent that supports explicit invocation, try `@atlaspage Water cycle | grade 6` or `$atlaspage Water cycle | grade 6`.
 
-**ChatGPT, Gemini, Claude and other chat tools** — Start a chat with [AtlasPage.txt](portable/AtlasPage.txt) and [federalism.png](assets/federalism.png). Attach both, or paste the instructions and add the image. Then send an AP command. In a new chat, provide the instructions again unless your environment retains them. AP is a conversational shortcut. It works once the instructions are in context.
+**ChatGPT, Gemini, Claude and other chat tools** — Start a chat with [AtlasPage.txt](portable/AtlasPage.txt) and all three images from [assets/originals](assets/originals/), or attach the single matching original. Keep them in the same conversation. Then send an AP command. In a new chat, provide the instructions again unless your environment retains them. AP is a conversational shortcut. It works once the instructions are in context.
 
 **Text-only agents** — Add `prompt only` and send the returned prompt and reference to an image generator. Image, file, and PDF support vary by agent. No API keys are needed.
 
@@ -63,7 +70,7 @@ Use a specific topic or attach the passage. Say which points must remain verbati
 
 ## Adaptive drop caps
 
-AtlasPage now selects the initial of the opening paragraph for each new topic. The full-page examples above show the original design. Changing only the initial preserves the chosen layout.
+AtlasPage now selects the initial of the opening paragraph for each new topic. Restoration preserves the original initial. Changing only the initial preserves the chosen layout.
 
 ![Classic, ornate and boxed initials in reading order](assets/drop-caps.png)
 
@@ -78,7 +85,7 @@ AtlasPage now selects the initial of the opening paragraph for each new topic. T
 | AP Federalism \| no dropcap | Keep ordinary paragraph text |
 | AP same \| auto | Return to automatic selection |
 
-Automatic selection considers the subject, letter width, column density and visible page history. In a chat tool, attach the comparison image alongside the Federalism reference when possible. A single lesson uses one opening style.
+Automatic selection considers the subject, letter width, column density and visible page history. In a chat tool, attach the comparison image alongside the selected original when possible. A single lesson uses one opening style.
 
 ## Check the result
 
@@ -88,6 +95,6 @@ Try the three civics commands above with `| layout only` first. Look for three d
 
 - [SKILL.md](SKILL.md) contains the lesson workflow, dimensions, typography, colours, output rules and checks.
 - [agents/openai.yaml](agents/openai.yaml) and [assets/icon.svg](assets/icon.svg) provide optional interface metadata.
-- The reference, portable instructions and worked example are linked above.
+- The three originals, portable instructions and worked example are linked above.
 - [atlaspage-skill.zip](atlaspage-skill.zip) contains only the instructions, metadata, reference assets, renderer, fonts and licences.
 - [SHA256SUMS](SHA256SUMS) covers the files in this directory except the checksum list itself. Run `sha256sum -c SHA256SUMS` from this directory to verify them.

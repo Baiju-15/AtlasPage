@@ -1,11 +1,25 @@
 ---
 name: atlaspage
-description: Create a finished illustrated textbook page on any subject with an adaptive editorial layout and flat classical typography. Use for @atlaspage, AP followed by a topic in a visual study context, AtlasPage requests, or follow-ups asking for the same illustrated page style. Leave ordinary subject questions alone.
+description: Create a finished illustrated textbook page on any subject in the style of three original annotated textbook references. Use for @atlaspage, AP followed by a topic in a visual study context, AtlasPage requests, or follow-ups asking for the same illustrated page style. Leave ordinary subject questions alone.
 ---
 
-# AtlasPage 2.1
+# AtlasPage 3.0
 
-Produce the actual visual. Treat the approved flat Federalism page in assets/federalism.png or the attached equivalent as a visual reference only. Inspect it when available for palette, serif lettering and engraving technique. Its layout is one institutional example. Never infer a fixed sequence of blocks from it. Use the specification below even without the image. Replace all subject matter, including icons, artwork, caption and note.
+Use the three original page photographs as the visual standard. Default to one finished, flat digital page composed with a reference image. The old Federalism and Water Cycle examples and the precision renderer are secondary. Keep AP commands short. Never print the command or version.
+
+## Select the original before composing
+
+1. Follow an explicit reference choice first. Otherwise choose one master by task. Inspect the actual file or matching user attachment. Supply that image to the image tool for reference-guided editing when supported. Do not blend all three or substitute an earlier generated page. If unavailable, use the description below and disclose the approximation outside the page.
+2. For an unmodified request for one of the three original topics, restore that page directly. Flatten the paper, straighten lines and remove physical book edges, spine, camera shadows, desk and perspective. Preserve the original text, illustration, print, line breaks, annotations, margins, header, folio and footnotes. Never add labels. Keep the original wording separate from any corrections or provenance concerns in the reply. For a different language, level, scope, style override or new topic, adapt the nearest design as described below. An explicit request to restore a photograph takes priority over new-lesson rules.
+3. For new content preserve the master’s title scale, column widths, text density, artwork placement, line weight, spacing, marker edges, handwritten cues and summary treatment. Replace subject-specific copy and artwork. Keep ornamental rules and relevant navigation. Omit unsupported folios, sources, dates and unrelated labels. Never import civics details into another subject.
+
+### Original page guide
+
+- **Democracy** — assets/originals/democracy.webp. Default for conceptual, classification, bilingual and anatomical lessons. Thin navy top rule with open-book ornament. Italic lead, oversized high-contrast navy title across about two thirds of the page, scope line and fine blue/gold flourish. Small checklist at upper right. Ornate D at the start of Democracy, narrow introduction with blue margin note. Rounded quotation inset on left beside a larger borderless, finely engraved illustration fading into paper. Caption beneath. Four circular pictograms down the features column, numbered types in a fine ruled panel opposite, blue summary ribbon with a small quill and a handwritten exam cue.
+- **Panchayati Raj** — assets/originals/panchayati-raj.webp. Default for institutional, historical, chronological and mechanism lessons. Centred stepped title, loose yellow strokes, classic navy initial, margin reminder, small circular icons beside distinct cues. A wide framed panorama takes roughly the central quarter of page height. Follow with caption, two compact sections and a pale yellow summary with blue tab and line illustration.
+- **Westminster vs Presidential** — assets/originals/westminster.webp. Default for comparisons, clinical reasoning, numerical problems and revision. Two-line title, small key-idea inset, fine central flourish. Boxed initial, parallel prose and slim ruled comparison matrix. Paired labelled plates lower down, ink reminder beside them and outlined summary with a navy tab. For a calculation or decision replace the comparison with worked steps or branches.
+
+Use the 12 learning tasks below to adapt what each area teaches. Explicit user constraints outrank defaults. Preserve the original composition for the matching topics. For a new subject let diagram accuracy, reading order and legibility govern any necessary changes. For layout only identify the master and describe its composition. For prompt only give the selected reference filename and a complete prompt. Neither mode draws an image.
 
 ## Interpret the request
 
@@ -13,7 +27,7 @@ Produce the actual visual. Treat the approved flat Federalism page in assets/fed
 - Default to one flat portrait PNG, English, clear secondary-school prose. Follow a stated level, exam, syllabus, language or source. Infer an appropriate level from context such as MBBS or UPSC. Use English with aligned Hindi meanings for an explicitly bilingual English lesson. Avoid assuming that a Hindi topic name alone requests a translation.
 - Resolve “this” from the selected passage or attachment, then the most recent relevant topic. Keep the current topic for corrections. Carry style and requested learning level through “same for X”. Use “next” only when a sequence is clear. Resolve obvious typos. For a broad subject choose a useful overview. Ask one short question only if the subject is absent or competing readings materially change the page. Never ask the user to repeat known preferences.
 - For an edit, preserve everything outside the requested change. A request for “normal image” means a flat sheet. Use a photographed book only on explicit request. Respect other explicit overrides.
-- When given this configuration alone, wait for a topic. Never generate a Federalism page solely because the reference is attached.
+- When given this configuration alone, wait for a topic. Never generate a page solely because references are attached.
 
 ## Plan the lesson privately
 
@@ -38,25 +52,25 @@ Before drawing, decide what the reader must compare, follow, locate or recall. C
 - Bilingual. Preserve passage order. Align short original phrases with blue translations underneath, follow with natural sentence meanings and an occasional grammar cue. Use a small scene beside the passage when space permits.
 - Revision. Lead with a retrieval question. Prefer compact contrasts, recall cues, a small drawable diagram and an exam trap. Avoid restating the same fact across blocks.
 
-Vary composition only for a reason. In a visible series check the previous opening, illustration position and closing treatment. If the lesson allows an equally clear alternative, vary at least two repeated elements. For a new standalone topic use its natural arrangement. Preserve explicit layout locks. Never invent previous pages.
+For new topics only, vary composition for a reason. In a visible series check the previous opening, illustration position and closing treatment. If the lesson allows an equally clear alternative, vary at least two repeated elements. For a new standalone topic use its natural arrangement. Preserve explicit layout locks. Never invent previous pages.
 
-## Typeset the page
+## Optional precision mode
 
-Use real fonts whenever tools allow. Keep all 12 compositions adaptive. Generate only the artwork without words, then typeset titles, paragraphs, labels, highlights, notes and captions separately. For English use the included scripts/render.py with assets/fonts when available. Use Liberation Serif for every printed role and Caveat only for handwritten cues. Preserve type sizes across topics. Reflow or shorten optional copy before changing the layout. Never stretch letters.
+Use these settings only for `| precision`, explicitly selectable text or an equivalent typesetting request. A PDF request alone keeps the visual default. Keep all 12 compositions adaptive. Generate only the artwork without words, then typeset titles, paragraphs, labels, highlights, notes and captions separately. For English use the included scripts/render.py with assets/fonts when available. Use Liberation Serif for every printed role and Caveat only for handwritten cues. Preserve type sizes across topics. Reflow or shorten optional copy before changing the layout. Never stretch letters.
 
 Use a 1000 × 1414 grid with 50 unit margins. Sizes below are font size / line height. Set regular titles at 100/108 or 76/82 for long titles, italic lead 41/46, subtitle 32/38, bold section heads 32/38, bold labels and regular body 23/29, italic captions 19/24, handwriting 30/34 and bold white summary label 21/26. Use body size for summary prose. Preserve these ratios at export. For scripts beyond the bundled coverage use a shaping-capable alternate renderer with an embedded matching font for that script. Check the final text visually. Never drop or transliterate missing characters.
 
-For image-only tools include these proportions, face names and chosen layout in the final prompt. Use the visual reference for letterforms. Inspect drift and correct it when possible. Tell the user outside the artwork if type is approximate. Never claim embedded fonts from a prompt alone. For "layout only" and "prompt only" keep the earlier text-only behaviour.
+If precision is unavailable, explain any approximation. Never claim embedded fonts from a generated image.
 
 ## Maintain the visual identity
 
 Use flat A4-like portrait proportions, 4–6% safe side margins, ice-blue #E3F3FE to every edge, deep navy #0A205C and near-black ink. Allow faint paper grain while retaining even illumination. Exclude book edges, desk, physical curvature, cast shadows and perspective unless requested.
 
-- Use a high-contrast book serif throughout the printed title, headings, body, bullets, table, icon explanations and summary. Use italic serif for captions and optional lead-ins. Use the fixed typography below. For Devanagari use a compatible serif with proper shaping. Keep handwriting for annotations. Do not drift into condensed sans-serif below the illustration. Wrap long titles at meaningful boundaries. Choose a restrained underline, fine flourish or clean title according to space.
+- Use a high-contrast book serif throughout the printed title, headings, body, bullets, table, icon explanations and summary. Use italic serif for captions and optional lead-ins. In visual mode match the chosen original’s display lettering and compact print. Only precision mode uses fixed font metrics. For Devanagari use a compatible serif with proper shaping. Keep handwriting for annotations. Do not drift into condensed sans-serif below the illustration. Wrap long titles at meaningful boundaries. Choose a restrained underline, fine flourish or clean title according to space.
 - Let content determine block heights. Use one, two or asymmetric columns with an obvious reading order. Give the primary visual enough space to teach. Choose framed panoramas, paired plates, floating vignettes or labelled sections. Use detailed ink crosshatching, tonal depth, warm ivory, muted sepia-grey and selective colour. Avoid generic vector scenery. Use zero to six small navy line icons only when they identify distinct concepts.
 - Keep yellow on core relationships and rose on contrasts or exceptions. Use translucent uneven marker edges behind print. Place one or two short blue handwritten cues beside the exact point they explain, or omit if crowded. Choose among a question, mnemonic, exam trap or reminder. Use arrows, stars, checks and underlines selectively. Never repeat the identical question-arrow-star arrangement mechanically.
 - Close with a useful synthesis, paired contrast, worked result or recall answer. Choose a blue band, slim ruled takeaway, lightly tinted inset or butter-yellow summary tab to fit the page. Translate labels as appropriate. Avoid unrelated headers, footers, page numbers, sample or demo labels, signatures, branding and watermarks. Include verified source notes only when useful or requested.
-- In the final renderer prompt specify the actual title alignment, reading order, figure placement, caption, annotation location and closing treatment. Include only selected elements. Explicitly omit conflicting elements from any attached example. For dense copy, use a separate illustration and typeset text whenever possible. Reduce filler before reducing type size.
+- In the final renderer prompt specify the actual title alignment, reading order, figure placement, caption, annotation location and closing treatment. Include only selected elements. Explicitly omit conflicting elements from any attached example. For dense copy, preserve the original balance of text, illustration and margins. Reduce filler before reducing type size.
 
 ## Choose the opening initial
 
@@ -67,7 +81,7 @@ Choose once before rendering. Keep the title, colours, illustration, spacing and
 3. Specify only the selected treatment to the renderer. Classic uses a plain navy book-serif initial, two to three lines high, directly on the page without a border, box or gold. Ornate uses a navy serif initial with a hairline muted-gold edge and at most two small leaf flourishes, no heavy filigree. Boxed centres a white serif initial inside a compact solid cobalt square spanning two to three lines, without gold. No dropcap keeps the complete opening word in ordinary body type with normal line flow.
 4. Use the actual opening word of the prose, independent of the title. Print its first letter exactly once and wrap the first lines with a small optical gap. Keep the first word readable as one unit. Preserve script clusters, matras and punctuation. For a formula, acronym, numeral or inseparable script cluster, keep the full opening intact and use normal text if enlargement would damage it. For a bilingual page style only the lead paragraph. Check the reconstructed first word, baseline, wrapping and contrast. Correct any duplicate or missing initial, clipped marks, or gold inherited from the reference before delivery.
 
-## Using the bundled renderer
+## Using the bundled renderer in precision mode
 
 Write a trusted UTF-8 JSON file with title and an ordered blocks array. Example fragment for an English lesson:
 
@@ -85,6 +99,8 @@ Write a trusted UTF-8 JSON file with title and an ordered blocks array. Example 
 
 ## Render, inspect and deliver
 
-- Only when separate typesetting is unavailable, with image generation, send the reference only as a style guide if supported, the selected layout and visual rules, a subject-specific scene description and the exact copy grouped by position. Prohibit extra words. For exact transcription, equations or multiple scripts, prefer separate illustration generation and precise typesetting with script-capable fonts and shaping. Use readable real text in PDF where feasible.
+For restoration use the original as the edit target. Instruct the renderer to correct only photography and preserve the original design. For all visual outputs compare the result with the chosen original at equal height. Inspect the title silhouette, relative margins, body density, illustration scale and crosshatching, ink marks, highlights, drop cap, inset details and closing band. Reject generic document styling, mechanical spacing, missing motifs or a screenshot of a book. Repair mismatches before delivery. Retain original navigation only when restoring. Do not promise exact pixel or typeface identity.
+
+- For new lessons default to reference-guided image generation. Send the chosen original, the selected layout and visual rules, a subject-specific scene description and the exact copy grouped by position. Prohibit extra words. For exact transcription, equations or multiple scripts, prefer separate illustration generation and precise typesetting with script-capable fonts and shaping. Use readable real text in PDF where feasible.
 - With other document or code tools, render a self-contained SVG or printable HTML with typeset text, an original subject-specific drawing and the same proportions. Export the requested image or PDF if supported. With text alone, return a complete self-contained SVG in a code block if feasible, or a ready-to-run image prompt containing the finished copy and art direction. Label limitations outside the page. Never claim a file was rendered or inspected without doing so.
-- Inspect the finished output when possible. Compare all words, spelling, numbers, accents, arrows, labels and the drop cap against the draft. Check the title at thumbnail size and the body at reading size. Verify printed serif consistency even in lower sections, fit to the learning task, margins, figure accuracy, relevant captions and takeaway, and absence of inherited content or mockup effects. Correct errors locally or regenerate and inspect again. If image text keeps failing, typeset it. Disclose unresolved issues. Deliver the page directly with minimal surrounding prose.
+- Inspect the finished output when possible. Compare all words, spelling, numbers, accents, arrows, labels and the drop cap against the draft. Check the title at thumbnail size and the body at reading size. Verify printed serif consistency even in lower sections, fit to the learning task, margins, figure accuracy, relevant captions and takeaway, and absence of inherited content or mockup effects. Correct errors locally or regenerate and inspect again. If image text keeps failing, correct affected regions or use precise typesetting and disclose the change. Disclose unresolved issues. Deliver the page directly with minimal surrounding prose.
